@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Animesh Dutta — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0d1117;--paper:#f5f2eb;--accent:#1a3a5c;--gold:#c8a84b;--warm:#e8e2d5;
+  --muted:#7a7060;--soft:#f0ebe0;
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(245,242,235,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(200,168,75,0.2)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:0.02em;color:var(--accent)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.9rem;font-weight:400;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-10%;top:10%;width:55%;height:80%;background:radial-gradient(ellipse at 60% 40%,rgba(200,168,75,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-content{max-width:700px;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1px solid rgba(200,168,75,0.4);border-radius:2rem;padding:0.35rem 1rem;font-size:0.8rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold)}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3rem,6vw,5.5rem);line-height:1;color:var(--accent);margin-bottom:0.4rem}
+.hero-subtitle{font-family:'Syne',sans-serif;font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:400;color:var(--muted);margin-bottom:2rem;letter-spacing:0.01em}
+.hero-desc{font-size:1.05rem;color:#4a4438;max-width:520px;margin-bottom:2.5rem;font-weight:300;line-height:1.8}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;padding:0.8rem 1.8rem;border-radius:0.3rem;font-size:0.9rem;font-weight:500;letter-spacing:0.02em;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 16px rgba(26,58,92,0.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(26,58,92,0.35)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--accent);text-decoration:none;padding:0.8rem 1.8rem;border-radius:0.3rem;font-size:0.9rem;font-weight:500;letter-spacing:0.02em;border:1.5px solid var(--accent);transition:background 0.2s,color 0.2s}
+.btn-secondary:hover{background:var(--accent);color:#fff}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(200,168,75,0.3)}
+.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);display:block;line-height:1}
+.stat-label{font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:0.3rem}
+.hero-visual{position:absolute;right:3rem;top:50%;transform:translateY(-50%);width:320px;height:320px;border:1.5px solid rgba(200,168,75,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero-visual::after{content:'';position:absolute;width:260px;height:260px;border:1px dashed rgba(200,168,75,0.2);border-radius:50%;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.inner-circle{width:200px;height:200px;background:var(--soft);border-radius:50%;border:1px solid rgba(200,168,75,0.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:1}
+.monogram{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--accent);line-height:1}
+.monogram-sub{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold)}
+
+/* SECTION COMMON */
+section{padding:5rem 3rem}
+.section-label{font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--accent);line-height:1.1;margin-bottom:3rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+.about-text p{color:#4a4438;font-size:1.05rem;line-height:1.85;font-weight:300;margin-bottom:1.2rem}
+.contact-info{margin-top:2rem;display:flex;flex-direction:column;gap:0.8rem}
+.contact-row{display:flex;align-items:center;gap:12px;font-size:0.9rem;color:var(--muted)}
+.contact-icon{width:32px;height:32px;background:var(--soft);border:1px solid rgba(200,168,75,0.3);border-radius:0.4rem;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.edu-stack{display:flex;flex-direction:column;gap:1.5rem}
+.edu-card{background:var(--soft);border:1px solid rgba(200,168,75,0.25);border-radius:0.6rem;padding:1.5rem;position:relative;overflow:hidden}
+.edu-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.edu-degree{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--accent);margin-bottom:0.2rem}
+.edu-school{font-size:0.9rem;color:var(--muted)}
+.edu-meta{display:flex;justify-content:space-between;margin-top:1rem;font-size:0.82rem}
+.edu-score{background:var(--accent);color:#fff;padding:0.2rem 0.7rem;border-radius:1rem;font-weight:500}
+.edu-years{color:var(--muted)}
+
+/* EXPERIENCE */
+.exp-section{background:var(--soft)}
+.exp-card{background:#fff;border:1px solid rgba(200,168,75,0.2);border-radius:0.8rem;padding:2.5rem;max-width:860px}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.exp-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--accent)}
+.exp-company{font-size:1rem;color:var(--muted);margin-top:0.2rem}
+.exp-badge{background:var(--accent);color:#fff;padding:0.3rem 0.9rem;border-radius:1rem;font-size:0.8rem;font-weight:500;white-space:nowrap}
+.exp-points{display:flex;flex-direction:column;gap:0.8rem;margin-top:1rem}
+.exp-point{display:flex;align-items:flex-start;gap:12px;font-size:0.95rem;color:#3a3428;line-height:1.7}
+.exp-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:0.6rem;flex-shrink:0}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+.proj-card{background:#fff;border:1px solid rgba(200,168,75,0.2);border-radius:0.8rem;padding:2rem;transition:transform 0.25s,box-shadow 0.25s;cursor:pointer;position:relative;overflow:hidden}
+.proj-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.proj-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,58,92,0.1)}
+.proj-card:hover::after{transform:scaleX(1)}
+.proj-num{font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:800;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;margin-bottom:0.8rem}
+.proj-name{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--accent);margin-bottom:1rem;line-height:1.3}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem}
+.tag{background:var(--soft);border:1px solid rgba(200,168,75,0.3);border-radius:1rem;padding:0.2rem 0.7rem;font-size:0.75rem;color:var(--muted);font-weight:500}
+.proj-desc{font-size:0.9rem;color:#5a5048;line-height:1.75;font-weight:300}
+
+/* SKILLS */
+.skills-section{background:var(--accent)}
+.skills-section .section-label{color:var(--gold)}
+.skills-section .section-title{color:#fff}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+.skill-group{background:rgba(255,255,255,0.06);border:1px solid rgba(200,168,75,0.2);border-radius:0.6rem;padding:1.5rem}
+.skill-group-title{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.skill-list{display:flex;flex-direction:column;gap:0.5rem}
+.skill-item{font-size:0.9rem;color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:8px}
+.skill-item::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+/* CERTIFICATIONS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.cert-card{background:#fff;border:1px solid rgba(200,168,75,0.2);border-radius:0.6rem;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem}
+.cert-icon{width:40px;height:40px;background:var(--soft);border-radius:0.5rem;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;border:1px solid rgba(200,168,75,0.3)}
+.cert-name{font-size:0.88rem;color:var(--accent);font-weight:500;line-height:1.4}
+.cert-issuer{font-size:0.78rem;color:var(--muted);margin-top:0.15rem}
+
+/* CONTACT */
+.contact-section{background:var(--ink);text-align:center;padding:5rem 3rem}
+.contact-section .section-label{color:var(--gold)}
+.contact-section h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:#fff;margin-bottom:1rem}
+.contact-section p{color:rgba(255,255,255,0.5);max-width:500px;margin:0 auto 2.5rem;font-weight:300}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-link{display:inline-flex;align-items:center;gap:8px;padding:0.8rem 1.6rem;border-radius:0.3rem;font-size:0.9rem;font-weight:500;text-decoration:none;transition:all 0.2s}
+.contact-link.primary{background:var(--gold);color:var(--ink)}
+.contact-link.primary:hover{background:#d4b055}
+.contact-link.secondary{background:transparent;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.2)}
+.contact-link.secondary:hover{background:rgba(255,255,255,0.08);color:#fff}
+
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.05);padding:1.5rem 3rem;text-align:center}
+footer p{font-size:0.8rem;color:rgba(255,255,255,0.3)}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero{padding:7rem 1.5rem 4rem;min-height:auto}
+  .hero-visual{display:none}
+  h1{font-size:2.5rem}
+  section{padding:3.5rem 1.5rem}
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Animesh Dutta</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>Animesh<br>Dutta</h1>
+    <p class="hero-subtitle">Data Analyst & Business Intelligence Developer</p>
+    <p class="hero-desc">Transforming raw datasets into actionable insights through Power BI dashboards, Python analytics, and data-driven storytelling. Currently pursuing MBA in Business Analytics.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#projects">View My Work →</a>
+      <a class="btn-secondary" href="#contact">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">4+</span>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div>
+        <span class="stat-num">80%</span>
+        <div class="stat-label">MBA Score</div>
+      </div>
+      <div>
+        <span class="stat-num">6+</span>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="inner-circle">
+      <div class="monogram">AD</div>
+      <div class="monogram-sub">Data Analyst</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Background &<br>Education</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a data analyst and MBA student with a strong foundation in computer science, passionate about converting complex data into clear, strategic insights that drive business decisions.</p>
+      <p>With hands-on experience at KATSI (Canada), I've built end-to-end analytical dashboards for HR, Finance, and Marketing domains — working with Power BI, DAX, Python, and SQL to deliver secure, stakeholder-ready intelligence.</p>
+      <p>I thrive at the intersection of technology and business strategy, with a growing focus on people analytics, predictive modeling, and business intelligence.</p>
+      <div class="contact-info">
+        <div class="contact-row"><div class="contact-icon">📍</div>Kolkata, West Bengal, India</div>
+        <div class="contact-row"><div class="contact-icon">✉️</div>animesh712dutta@gmail.com</div>
+        <div class="contact-row"><div class="contact-icon">📞</div>+91 9932735688</div>
+        <div class="contact-row"><div class="contact-icon">💼</div>linkedin.com/Animesh Dutta</div>
+      </div>
+    </div>
+    <div>
+      <div class="edu-stack">
+        <div class="edu-card">
+          <div class="edu-degree">MBA in Business Analytics</div>
+          <div class="edu-school">Adamas University, Kolkata</div>
+          <div class="edu-meta">
+            <span class="edu-years">Aug 2024 – Jul 2026</span>
+            <span class="edu-score">80.0%</span>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">B.Tech in Computer Science & Engineering</div>
+          <div class="edu-school">Adamas University, Kolkata</div>
+          <div class="edu-meta">
+            <span class="edu-years">Sep 2020 – Jul 2024</span>
+            <span class="edu-score">76.5%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="section-label">Work Experience</div>
+  <div class="section-title">Professional Journey</div>
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">Data Analyst Intern</div>
+        <div class="exp-company">KATSI – Koni Ameri Tech Services, Inc. · Canada (Remote)</div>
+      </div>
+      <div class="exp-badge">Feb 2025 – Sept 2025</div>
+    </div>
+    <div class="exp-points">
+      <div class="exp-point"><div class="exp-dot"></div>Engineered end-to-end analytical dashboards and scorecards for HR, Finance, and Marketing domains, transforming raw datasets into interactive business intelligence.</div>
+      <div class="exp-point"><div class="exp-dot"></div>Leveraged DAX and advanced Excel to build robust data models for Client Portfolio and Call Centre Performance analysis, automating operational tracking systems.</div>
+      <div class="exp-point"><div class="exp-dot"></div>Implemented Row-Level Security (RLS) in Power BI to ensure data privacy while providing secure, actionable insights to stakeholders on sensitive business metrics.</div>
+      <div class="exp-point"><div class="exp-dot"></div>Collaborated with cross-functional stakeholders in HR, Finance, and Marketing to deliver data-driven solutions for workforce planning and campaign effectiveness.</div>
+      <div class="exp-point"><div class="exp-dot"></div>Led two major projects in IT Support and IT Human Resources, presenting strategic recommendations to leadership and driving operational improvements.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected Work</div>
+  <div class="section-title">Projects</div>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-num">Project 01</div>
+      <div class="proj-name">Employee Performance Scorecard & Dashboard</div>
+      <div class="proj-tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">HR Analytics</span></div>
+      <div class="proj-desc">Interactive Power BI performance scorecard tracking Attainment, Growth, and Points across Assets, Deposits, and Revenue — empowering leadership for informed decisions on resource allocation and team development.</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">Project 02</div>
+      <div class="proj-name">Walmart Store Data Analysis</div>
+      <div class="proj-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">EDA</span></div>
+      <div class="proj-desc">Comprehensive exploratory data analysis on Walmart's sales dataset — 45 stores across 143 weeks. Identified a 7.84% sales lift during holiday periods, delivering insights for inventory planning and staffing optimization.</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">Project 03</div>
+      <div class="proj-name">Client Portfolio Analysis</div>
+      <div class="proj-tags"><span class="tag">Power BI</span><span class="tag">MS Excel</span><span class="tag">DAX</span><span class="tag">Finance</span></div>
+      <div class="proj-desc">Managed and analysed a loan portfolio of 476 clients, uncovering $18.59B total profit and $48.1B total revenue. Designed dashboards to identify high-performing regions and focus resources on profitable opportunities.</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">Project 04</div>
+      <div class="proj-name">Strategic ABC Inventory Analysis</div>
+      <div class="proj-tags"><span class="tag">MS Excel</span><span class="tag">Supply Chain</span><span class="tag">PivotTables</span><span class="tag">Pareto</span></div>
+      <div class="proj-desc">Supply Chain Dashboard applying the Pareto Principle (80/20 rule) to categorize 100+ SKUs into ABC tiers. Analysed shipping carrier performance by cost vs. lead time for logistics cost optimization.</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">Project 05</div>
+      <div class="proj-name">Call Centre Performance Dashboard</div>
+      <div class="proj-tags"><span class="tag">Power BI</span><span class="tag">Strategy</span><span class="tag">10K Records</span></div>
+      <div class="proj-desc">Four interactive Power BI dashboards synthesizing 10,000 call centre records. Uncovered key insight: top sales performers ≠ top call handlers — revealing role specialization and targeted training opportunities.</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">Project 06</div>
+      <div class="proj-name">Salary Intelligence Dashboard (B2B)</div>
+      <div class="proj-tags"><span class="tag">MS Excel</span><span class="tag">B2B Marketing</span><span class="tag">Compensation</span><span class="tag">DEI</span></div>
+      <div class="proj-desc">Transformed 400+ employee records into a Salary Intelligence Dashboard. Identified high-value B2B personas (IT Managers at $170K+) and uncovered gender pay gap data to inform DEI-focused marketing strategies.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">Skills & Expertise</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-list">
+        <div class="skill-item">Python</div>
+        <div class="skill-item">SQL / MySQL</div>
+        <div class="skill-item">DAX</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Data Science</div>
+      <div class="skill-list">
+        <div class="skill-item">Data Cleaning</div>
+        <div class="skill-item">Exploratory Data Analysis</div>
+        <div class="skill-item">Machine Learning</div>
+        <div class="skill-item">Statistical Analysis</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Visualization</div>
+      <div class="skill-list">
+        <div class="skill-item">Power BI</div>
+        <div class="skill-item">Matplotlib & Seaborn</div>
+        <div class="skill-item">Pandas</div>
+        <div class="skill-item">Power Query</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Microsoft Office</div>
+      <div class="skill-list">
+        <div class="skill-item">MS Excel (Advanced)</div>
+        <div class="skill-item">MS PowerPoint</div>
+        <div class="skill-item">MS Word</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Business Skills</div>
+      <div class="skill-list">
+        <div class="skill-item">Stakeholder Management</div>
+        <div class="skill-item">Performance Tracking</div>
+        <div class="skill-item">Reporting & Presentation</div>
+        <div class="skill-item">People Analytics</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-list">
+        <div class="skill-item">Team Collaboration</div>
+        <div class="skill-item">Communication</div>
+        <div class="skill-item">Presentation Building</div>
+        <div class="skill-item">Canva Design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Learning & Growth</div>
+  <div class="section-title">Certifications</div>
+  <div class="certs-grid">
+    <div class="cert-card"><div class="cert-icon">🐍</div><div><div class="cert-name">Python for Data Science & Machine Learning</div><div class="cert-issuer">Udemy</div></div></div>
+    <div class="cert-card"><div class="cert-icon">📊</div><div><div class="cert-name">Data Analytics & Visualization</div><div class="cert-issuer">Forage · Accenture North America</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🤖</div><div><div class="cert-name">Prompt Engineering for ChatGPT</div><div class="cert-issuer">Great Learning</div></div></div>
+    <div class="cert-card"><div class="cert-icon">📈</div><div><div class="cert-name">Microsoft Power BI Desktop for Business Intelligence</div><div class="cert-issuer">Udemy</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🗃️</div><div><div class="cert-name">MySQL</div><div class="cert-issuer">Udemy</div></div></div>
+    <div class="cert-card"><div class="cert-icon">📋</div><div><div class="cert-name">Microsoft Excel</div><div class="cert-issuer">Udemy</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2>Open to New<br>Opportunities</h2>
+  <p>Whether you're looking for a data analyst intern, collaborator, or just want to connect — I'd love to hear from you.</p>
+  <div class="contact-links">
+    <a class="contact-link primary" href="mailto:animesh712dutta@gmail.com">✉ animesh712dutta@gmail.com</a>
+    <a class="contact-link secondary" href="tel:+919932735688">📞 +91 9932735688</a>
+    <a class="contact-link secondary" href="https://linkedin.com/in/animesh-dutta" target="_blank">💼 LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Animesh Dutta · Kolkata, West Bengal · Designed with purpose</p>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.proj-card,.cert-card,.edu-card,.skill-group').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
